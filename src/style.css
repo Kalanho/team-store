@@ -27,12 +27,6 @@ body {
   flex-direction: column;
 }
 
-#app {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
 .wrapper {
   min-height: 100vh;
   display: flex;
