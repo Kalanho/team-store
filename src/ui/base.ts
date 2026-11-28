@@ -3,7 +3,6 @@ import { createHeader } from './components/Header';
 
 export const createPageBaseStaticLayout = (): DocumentFragment => {
   const baseLayout = new DocumentFragment();
-
   const pageWrapper = document.createElement('div');
   const pageHeader = createHeader();
   const pageMain = document.createElement('main');
@@ -13,7 +12,6 @@ export const createPageBaseStaticLayout = (): DocumentFragment => {
   pageMain.classList.add('main');
 
   pageWrapper.append(pageHeader, pageMain, pageFooter);
-
   baseLayout.append(pageWrapper);
 
   return baseLayout;
