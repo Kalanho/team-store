@@ -1,4 +1,4 @@
-export function createHeader(): HTMLElement {
+export const createHeader = (): HTMLElement => {
   const header = document.createElement('header');
   header.className = 'header';
 
@@ -25,7 +25,7 @@ export function createHeader(): HTMLElement {
                 <a href="/cart" class="cart">
                     Корзина ${cartBadge}
                 </a>
-                
+
                 <button class="burgerBtn" aria-label="Открыть меню">
                     <div class="burgerIcon">
                         <span></span><span></span><span></span>
@@ -56,7 +56,7 @@ export function createHeader(): HTMLElement {
   }
 
   return header;
-}
+};
 
 interface CartItem {
   quantity: number;
