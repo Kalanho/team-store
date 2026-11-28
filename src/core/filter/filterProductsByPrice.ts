@@ -1,6 +1,6 @@
 import type { Product } from '../../types/product';
 
-type PriceRange = {
+export type PriceRange = {
   minPrice?: number;
   maxPrice?: number;
 };

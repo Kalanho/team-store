@@ -1,6 +1,6 @@
 import type { Product } from '../../types/product';
 
-type Directions = 'minToMax' | 'maxToMin';
+export type Directions = 'minToMax' | 'maxToMin';
 
 export const sortProductsByPriceDirection = (direction: Directions, products: Product[]): Product[] => {
   if (direction === 'minToMax') {
