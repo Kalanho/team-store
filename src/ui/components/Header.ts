@@ -11,12 +11,11 @@ export const createHeader = (): HTMLElement => {
 
   header.innerHTML = `
         <div class="headerInner">
-            <a href="/" class="logo">
+            <a href="/team-store/" class="logo">
                 <span class="logoMain">MANTICORE</span>
                 <span class="logoTagline">изделия из кожи</span>
             </a>
 
-            <!-- Десктопное меню -->
             <nav class="desktopNav">
                 <a href="/catalog" class="${isActive('/catalog')}">Каталог</a>
                 <a href="/about" class="${isActive('/about')}">О нас</a>
@@ -36,7 +35,6 @@ export const createHeader = (): HTMLElement => {
             </div>
         </div>
 
-        <!-- Мобильное меню -->
         <div class="mobileMenu">
             <nav class="mobileNav">
                 <a href="/catalog" class="mobileLink ${isActive('/catalog')}">Каталог</a>
