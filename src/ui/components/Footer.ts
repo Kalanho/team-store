@@ -1,4 +1,4 @@
-export function createFooter(): HTMLElement {
+export const createFooter = (): HTMLElement => {
   const footer = document.createElement('footer');
   footer.className = 'footer';
   const currentYear = new Date().getFullYear();
@@ -30,4 +30,4 @@ export function createFooter(): HTMLElement {
     `;
 
   return footer;
-}
+};
