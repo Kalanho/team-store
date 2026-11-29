@@ -1,5 +1,5 @@
-import { createFooter } from './components/Footer';
-import { createHeader } from './components/Header';
+import { createFooter } from './components/footer';
+import { createHeader } from './components/header';
 
 export const createPageBaseStaticLayout = (): DocumentFragment => {
   const baseLayout = new DocumentFragment();
