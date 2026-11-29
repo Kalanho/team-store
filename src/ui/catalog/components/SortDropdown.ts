@@ -3,8 +3,8 @@ export const createSortDropdown = (): HTMLElement => {
   wrapper.innerHTML = `
     <select class="select">
       <option value="default">По умолчанию</option>
-      <option value="price-asc">Сначала дешёвые</option>
-      <option value="price-desc">Сначала дорогие</option>
+      <option value="minToMax">Сначала дешёвые</option>
+      <option value="maxToMin">Сначала дорогие</option>
     </select>
   `;
   return wrapper;

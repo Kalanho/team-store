@@ -6,7 +6,7 @@ export const createProductCard = (product: Product): HTMLElement => {
 
   card.innerHTML = `
     <div class="imageWrap">
-      <img src="${product.image}" alt="${product.name}" class="image" loading="lazy" />
+      <img src="/team-store/${product.image}" alt="${product.name}" class="image" loading="lazy" />
     </div>
     <div class="info">
       <h3 class="name">${product.name}</h3>

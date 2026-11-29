@@ -15,7 +15,7 @@
     "stockCount": 5,
     "rating": 4.9,
     "reviewsCount": 14,
-    "image": "/images/bags/bag.jpg",
+    "image": "images/bags/bag.jpg",
     "isNew": false,
     "isHit": true
   },
@@ -35,7 +35,7 @@
     "stockCount": 12,
     "rating": 4.7,
     "reviewsCount": 8,
-    "image": "/images/bags/bag2.jpg",
+    "image": "images/bags/bag2.jpg",
     "isNew": true,
     "isHit": false
   },
@@ -55,7 +55,7 @@
     "stockCount": 3,
     "rating": 4.8,
     "reviewsCount": 21,
-    "image": "/images/bags/bag3.jpg",
+    "image": "images/bags/bag3.jpg",
     "isNew": false,
     "isHit": true
   },
@@ -75,7 +75,7 @@
     "stockCount": 7,
     "rating": 5.0,
     "reviewsCount": 5,
-    "image": "/images/bags/bag4.jpg",
+    "image": "images/bags/bag4.jpg",
     "isNew": true,
     "isHit": false
   },
@@ -95,7 +95,7 @@
     "stockCount": 25,
     "rating": 4.6,
     "reviewsCount": 32,
-    "image": "/images/belts/Belt.jpg",
+    "image": "images/belts/Belt.jpg",
     "isNew": false,
     "isHit": true
   },
@@ -115,7 +115,7 @@
     "stockCount": 18,
     "rating": 4.4,
     "reviewsCount": 11,
-    "image": "/images/belts/Belt2.jpg",
+    "image": "images/belts/Belt2.jpg",
     "isNew": true,
     "isHit": false
   },
@@ -135,7 +135,7 @@
     "stockCount": 10,
     "rating": 4.8,
     "reviewsCount": 19,
-    "image": "/images/belts/Belt3.jpg",
+    "image": "images/belts/Belt3.jpg",
     "isNew": false,
     "isHit": true
   },
@@ -155,7 +155,7 @@
     "stockCount": 7,
     "rating": 4.9,
     "reviewsCount": 7,
-    "image": "/images/belts/Belt4.jpg",
+    "image": "images/belts/Belt4.jpg",
     "isNew": true,
     "isHit": false
   },
@@ -175,7 +175,7 @@
     "stockCount": 40,
     "rating": 4.9,
     "reviewsCount": 56,
-    "image": "/images/CardHolders/CartH.jpg",
+    "image": "images/CardHolders/CartH.jpg",
     "isNew": false,
     "isHit": true
   },
@@ -195,7 +195,7 @@
     "stockCount": 15,
     "rating": 4.7,
     "reviewsCount": 23,
-    "image": "/images/CardHolders/CartH2.jpg",
+    "image": "images/CardHolders/CartH2.jpg",
     "isNew": true,
     "isHit": false
   },
@@ -215,7 +215,7 @@
     "stockCount": 0,
     "rating": 4.5,
     "reviewsCount": 9,
-    "image": "/images/CardHolders/CartH3.jpg",
+    "image": "images/CardHolders/CartH3.jpg",
     "isNew": false,
     "isHit": false
   },
@@ -235,7 +235,7 @@
     "stockCount": 8,
     "rating": 5.0,
     "reviewsCount": 31,
-    "image": "/images/CardHolders/CartH4.jpg",
+    "image": "images/CardHolders/CartH4.jpg",
     "isNew": true,
     "isHit": true
   }

@@ -16,7 +16,7 @@ export const createHeader = (): HTMLElement => {
 
             <!-- Десктопное меню -->
             <nav class="desktopNav">
-                <a href="/catalog" class="${isActive('/catalog')}">Каталог</a>
+                <a href="/team-store/pages/catalog/" class="${isActive('/catalog')}">Каталог</a>
                 <a href="/about" class="${isActive('/about')}">О нас</a>
                 <a href="/contacts" class="${isActive('/contacts')}">Контакты</a>
             </nav>

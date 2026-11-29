@@ -5,7 +5,7 @@ import { createFiltersSidebar } from './components/FiltersSidebar';
 import { createSortDropdown } from './components/SortDropdown';
 
 export const renderCatalogPage = (container: HTMLElement) => {
-  const products = productsData as Product[];
+  const products: Product[] = productsData;
   const categories = [...new Set(products.map((p) => p.category))];
 
   container.innerHTML = `
@@ -21,11 +21,9 @@ export const renderCatalogPage = (container: HTMLElement) => {
     </div>
   `;
 
-  // Вставляем визуальные компоненты
   container.querySelector('#filters-container')?.appendChild(createFiltersSidebar(categories));
   container.querySelector('#sort-container')?.appendChild(createSortDropdown());
 
-  // Просто выводим ВСЕ товары на экран
   const grid = container.querySelector('#products-grid') as HTMLElement;
-  products.forEach((p) => grid.appendChild(createProductCard(p)));
+  products.forEach((product) => grid.appendChild(createProductCard(product)));
 };
