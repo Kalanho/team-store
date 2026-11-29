@@ -16,9 +16,13 @@ export const createProductCard = (product: Product): HTMLElement => {
           <span class="price">${product.price} ₽</span>
         </div>
       </div>
-      <button class="add-to-cart-btn">В корзину</button>
+      <button class="add-to-cart-btn" data-id="${product.id}">В корзину</button>
     </div>
   `;
+
+  card.querySelector('.add-to-cart-btn')?.addEventListener('click', () => {
+    console.log(`Товар с ID ${product.id} добавлен в корзину`);
+  });
 
   return card;
 };
