@@ -1,4 +1,4 @@
-export const VALID_COUPON = 'SALE10';
+export const VALID_COUPON = { name: 'SALE10', discountRatio: 0.1 };
 
 export interface CartItem {
   id: number;
