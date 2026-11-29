@@ -37,7 +37,7 @@ export const createHeader = (): HTMLElement => {
 
         <div class="mobileMenu">
             <nav class="mobileNav">
-                <a href="/catalog" class="mobileLink ${isActive('/catalog')}">Каталог</a>
+                <a href="/team-store/pages/catalog/" class="mobileLink ${isActive('/catalog')}">Каталог</a>
                 <a href="/about" class="mobileLink ${isActive('/about')}">О нас</a>
                 <a href="/contacts" class="mobileLink ${isActive('/contacts')}">Контакты</a>
             </nav>
