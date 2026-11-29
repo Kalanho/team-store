@@ -62,7 +62,7 @@ interface CartItem {
   quantity: number;
 }
 
-function getCartCount(): number {
+const getCartCount = (): number => {
   const cart = localStorage.getItem('cart');
   if (!cart) return 0;
   try {
@@ -71,4 +71,4 @@ function getCartCount(): number {
   } catch {
     return 0;
   }
-}
+};
