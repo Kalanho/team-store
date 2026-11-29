@@ -1,0 +1,1 @@
+export { renderCatalogPage } from './CatalogPage';

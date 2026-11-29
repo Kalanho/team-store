@@ -1,0 +1,24 @@
+import type { Product } from '../../../types/product';
+
+export const createProductCard = (product: Product): HTMLElement => {
+  const card = document.createElement('article');
+  card.className = 'card';
+
+  card.innerHTML = `
+    <div class="imageWrap">
+      <img src="${product.image}" alt="${product.name}" class="image" loading="lazy" />
+    </div>
+    <div class="info">
+      <h3 class="name">${product.name}</h3>
+      <p class="short">${product.description || ''}</p>
+      <div class="bottom">
+        <div class="prices">
+          <span class="price">${product.price} ₽</span>
+        </div>
+      </div>
+      <button class="add-to-cart-btn">В корзину</button>
+    </div>
+  `;
+
+  return card;
+};
