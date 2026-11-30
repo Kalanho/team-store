@@ -1,8 +1,8 @@
 import productsData from '../../data/products.json';
 import type { Product } from '../../types/product';
-import { createProductCard } from './components/ProductCard';
 import { createFiltersSidebar } from './components/FiltersSidebar';
 import { createSortDropdown } from './components/SortDropdown';
+import { handleFilterChange } from './events/handleFilterEvents';
 
 export const renderCatalogPage = (container: HTMLElement) => {
   const products: Product[] = productsData;
@@ -24,6 +24,5 @@ export const renderCatalogPage = (container: HTMLElement) => {
   container.querySelector('#filters-container')?.appendChild(createFiltersSidebar(categories));
   container.querySelector('#sort-container')?.appendChild(createSortDropdown());
 
-  const grid = container.querySelector('#products-grid') as HTMLElement;
-  products.forEach((product) => grid.appendChild(createProductCard(product)));
+  handleFilterChange();
 };

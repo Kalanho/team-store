@@ -5,7 +5,7 @@ import { sortProductsByPriceDirection, type Directions } from './filter/sortProd
 import productsData from '../data/products.json';
 import { filterProductsByName } from './filter/filterProductsByName';
 
-type filterOptions = {
+export type filterOptions = {
   category?: Categories;
   name?: string;
   priceRange?: PriceRange;
