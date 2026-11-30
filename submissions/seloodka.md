@@ -1,6 +1,6 @@
 ## Команда:
 
-| ### [Seloodka](https://github.com/Seloodka) | ### [Kalanho](https://github.com/Kalanho) |
+| [Seloodka](https://github.com/Seloodka) | [Kalanho](https://github.com/Kalanho) |
 | ------------------------------------------- | ----------------------------------------- |
 
 ## Что делает приложение?
