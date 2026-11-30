@@ -1,3 +1,5 @@
+import { getCartItems } from '../../localStorage/cart';
+
 export const createHeader = (): HTMLElement => {
   const header = document.createElement('header');
   header.className = 'header';
@@ -9,12 +11,11 @@ export const createHeader = (): HTMLElement => {
 
   header.innerHTML = `
         <div class="headerInner">
-            <a href="/" class="logo">
+            <a href="/team-store/" class="logo">
                 <span class="logoMain">MANTICORE</span>
                 <span class="logoTagline">изделия из кожи</span>
             </a>
 
-            <!-- Десктопное меню -->
             <nav class="desktopNav">
                 <a href="/team-store/pages/catalog/" class="${isActive('/catalog')}">Каталог</a>
                 <a href="/about" class="${isActive('/about')}">О нас</a>
@@ -34,10 +35,9 @@ export const createHeader = (): HTMLElement => {
             </div>
         </div>
 
-        <!-- Мобильное меню -->
         <div class="mobileMenu">
             <nav class="mobileNav">
-                <a href="/catalog" class="mobileLink ${isActive('/catalog')}">Каталог</a>
+                <a href="/team-store/pages/catalog/" class="mobileLink ${isActive('/catalog')}">Каталог</a>
                 <a href="/about" class="mobileLink ${isActive('/about')}">О нас</a>
                 <a href="/contacts" class="mobileLink ${isActive('/contacts')}">Контакты</a>
             </nav>
@@ -58,17 +58,11 @@ export const createHeader = (): HTMLElement => {
   return header;
 };
 
-interface CartItem {
-  quantity: number;
-}
-
 const getCartCount = (): number => {
-  const cart = localStorage.getItem('cart');
-  if (!cart) return 0;
-  try {
-    const items: CartItem[] = JSON.parse(cart);
-    return items.reduce((total: number, item: CartItem) => total + (item.quantity || 1), 0);
-  } catch {
+  const cartItems = getCartItems();
+  if (cartItems.length === 0) {
     return 0;
   }
+
+  return cartItems.reduce((total, { quantity }) => total + quantity, 0);
 };
