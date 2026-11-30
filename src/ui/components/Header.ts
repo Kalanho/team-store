@@ -1,4 +1,4 @@
-export function createHeader(): HTMLElement {
+export const createHeader = (): HTMLElement => {
   const header = document.createElement('header');
   header.className = 'header';
 
@@ -16,7 +16,7 @@ export function createHeader(): HTMLElement {
 
             <!-- Десктопное меню -->
             <nav class="desktopNav">
-                <a href="/catalog" class="${isActive('/catalog')}">Каталог</a>
+                <a href="/team-store/pages/catalog/" class="${isActive('/catalog')}">Каталог</a>
                 <a href="/about" class="${isActive('/about')}">О нас</a>
                 <a href="/contacts" class="${isActive('/contacts')}">Контакты</a>
             </nav>
@@ -25,7 +25,7 @@ export function createHeader(): HTMLElement {
                 <a href="/cart" class="cart">
                     Корзина ${cartBadge}
                 </a>
-                
+
                 <button class="burgerBtn" aria-label="Открыть меню">
                     <div class="burgerIcon">
                         <span></span><span></span><span></span>
@@ -56,13 +56,13 @@ export function createHeader(): HTMLElement {
   }
 
   return header;
-}
+};
 
 interface CartItem {
   quantity: number;
 }
 
-function getCartCount(): number {
+const getCartCount = (): number => {
   const cart = localStorage.getItem('cart');
   if (!cart) return 0;
   try {
@@ -71,4 +71,4 @@ function getCartCount(): number {
   } catch {
     return 0;
   }
-}
+};

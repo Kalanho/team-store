@@ -5,7 +5,7 @@ import { createFiltersSidebar, type FilterState } from './components/FiltersSide
 import { createSortDropdown } from './components/SortDropdown';
 
 export const renderCatalogPage = (container: HTMLElement) => {
-  const products = productsData as Product[];
+  const products: Product[] = productsData;
   const categories = [...new Set(products.map((p) => p.category))];
 
   const state = {

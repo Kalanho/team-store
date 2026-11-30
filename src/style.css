@@ -27,12 +27,6 @@ body {
   flex-direction: column;
 }
 
-#app {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
 .wrapper {
   min-height: 100vh;
   display: flex;
@@ -445,6 +439,7 @@ body {
   font-size: 0.85rem;
   color: #777;
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
