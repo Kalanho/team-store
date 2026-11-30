@@ -1,9 +1,4 @@
-export interface FilterState {
-  search: string;
-  category: string;
-  minPrice: string;
-  maxPrice: string;
-}
+import { handleFilterChange } from '../events/handleFilterEvents';
 
 const CATEGORY_NAMES: Record<string, string> = {
   bags: 'Сумки',
@@ -11,10 +6,7 @@ const CATEGORY_NAMES: Record<string, string> = {
   cardholders: 'Картхолдеры',
 };
 
-export const createFiltersSidebar = (
-  categories: string[],
-  onFilterChange: (key: keyof FilterState, value: string) => void,
-): HTMLElement => {
+export const createFiltersSidebar = (categories: string[]): HTMLElement => {
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
 
@@ -26,13 +18,13 @@ export const createFiltersSidebar = (
     <div class="block">
       <h4 class="blockTitle">Категории</h4>
       <ul>
-        <li><button data-cat="all" class="active">Все изделия</button></li>
+        <li><button data-category="all" class="active">Все изделия</button></li>
         ${categories
           .map(
-            (cat) => `
+            (category) => `
           <li>
-            <button data-cat="${cat}">
-              ${CATEGORY_NAMES[cat] || cat}
+            <button data-category="${category}">
+              ${CATEGORY_NAMES[category] || category}
             </button>
           </li>
         `,
@@ -51,33 +43,30 @@ export const createFiltersSidebar = (
   `;
 
   const searchInput = sidebar.querySelector('#searchInput') as HTMLInputElement;
-  searchInput?.addEventListener('input', () => onFilterChange('search', searchInput.value));
+  searchInput?.addEventListener('input', handleFilterChange);
 
-  const catBtns = sidebar.querySelectorAll('[data-cat]');
-  catBtns.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      catBtns.forEach((b) => b.classList.remove('active'));
+  const categoryButtons = sidebar.querySelectorAll('[data-category]');
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', (e) => {
+      categoryButtons.forEach((button) => button.classList.remove('active'));
       (e.target as HTMLElement).classList.add('active');
-      onFilterChange('category', (e.target as HTMLElement).dataset.cat!);
+      handleFilterChange();
     });
   });
 
   const minInput = sidebar.querySelector('#minPrice') as HTMLInputElement;
   const maxInput = sidebar.querySelector('#maxPrice') as HTMLInputElement;
-  minInput?.addEventListener('input', () => onFilterChange('minPrice', minInput.value));
-  maxInput?.addEventListener('input', () => onFilterChange('maxPrice', maxInput.value));
+  minInput?.addEventListener('input', handleFilterChange);
+  maxInput?.addEventListener('input', handleFilterChange);
 
   sidebar.querySelector('#resetBtn')?.addEventListener('click', () => {
     searchInput.value = '';
     minInput.value = '';
     maxInput.value = '';
-    catBtns.forEach((b) => b.classList.remove('active'));
-    (sidebar.querySelector('[data-cat="all"]') as HTMLElement).classList.add('active');
+    categoryButtons.forEach((button) => button.classList.remove('active'));
+    (sidebar.querySelector('[data-category="all"]') as HTMLElement).classList.add('active');
 
-    onFilterChange('search', '');
-    onFilterChange('category', 'all');
-    onFilterChange('minPrice', '');
-    onFilterChange('maxPrice', '');
+    handleFilterChange();
   });
 
   return sidebar;

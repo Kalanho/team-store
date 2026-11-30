@@ -1,3 +1,4 @@
+import { addProductToCart } from '../../../core/cart/itemsActions';
 import type { Product } from '../../../types/product';
 
 export const createProductCard = (product: Product): HTMLElement => {
@@ -20,9 +21,7 @@ export const createProductCard = (product: Product): HTMLElement => {
     </div>
   `;
 
-  card.querySelector('.add-to-cart-btn')?.addEventListener('click', () => {
-    console.log(`Товар с ID ${product.id} добавлен в корзину`);
-  });
+  card.querySelector('.add-to-cart-btn')?.addEventListener('click', () => addProductToCart(product));
 
   return card;
 };

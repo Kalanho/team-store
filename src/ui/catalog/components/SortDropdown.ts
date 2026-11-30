@@ -1,4 +1,6 @@
-export const createSortDropdown = (onSortChange: (sort: string) => void): HTMLElement => {
+import { handleFilterChange } from '../events/handleFilterEvents';
+
+export const createSortDropdown = (): HTMLElement => {
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `
     <select class="select" id="sortSelect">
@@ -8,9 +10,6 @@ export const createSortDropdown = (onSortChange: (sort: string) => void): HTMLEl
     </select>
   `;
 
-  wrapper.querySelector('#sortSelect')?.addEventListener('change', (e) => {
-    onSortChange((e.target as HTMLSelectElement).value);
-  });
-
+  wrapper.querySelector('#sortSelect')?.addEventListener('change', handleFilterChange);
   return wrapper;
 };

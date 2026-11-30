@@ -359,6 +359,7 @@ body {
 }
 
 .empty {
+  grid-column: 1 / -1;
   padding: 48px 24px;
   text-align: center;
   background: #fff;
