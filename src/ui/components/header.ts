@@ -21,7 +21,7 @@ export const createHeader = (): HTMLElement => {
             </nav>
 
             <div class="actions">
-                <a href="/cart" class="cart">
+                <a href="/team-store/pages/cart/" class="cart">
                     Корзина ${createBadgeElement().outerHTML}
                 </a>
 
