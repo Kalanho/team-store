@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         main: resolve(rootDir, 'src/index.html'),
         about: resolve(rootDir, 'src/pages/catalog/index.html'),
+        cart: resolve(rootDir, 'src/pages/cart/index.html'),
       },
     },
   },
