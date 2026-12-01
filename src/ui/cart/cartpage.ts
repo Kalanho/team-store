@@ -1,10 +1,5 @@
 import { getCart } from '../../localStorage/cart';
-
-import { applyCoupon } from '../../core/cart/applyCoupon';
-import { removeItemFromCart, clearCart } from '../../core/cart/itemsActions';
-import { addItemQty, decreaseItemQty } from '../../core/cart/quantityActions';
 import { calcTotalAmount, calcItemAmount } from '../../core/cart/priceCalculationActions';
-
 import './stylecart.css';
 
 export const renderCartPage = (container: HTMLElement) => {
@@ -26,7 +21,7 @@ export const renderCartPage = (container: HTMLElement) => {
                       (item) => `
                     <div class="cart-item" data-id="${item.id}">
                       <div class="cart-item__image">
-                        <img src="${item.image}" alt="${item.name}" />
+                        <img src="/team-store/${item.image}" alt="${item.name}" />
                       </div>
 
                       <div class="cart-item__info">
@@ -36,7 +31,7 @@ export const renderCartPage = (container: HTMLElement) => {
                       </div>
 
                       <div class="cart-item__qty">
-                        <button type="button" data-action="decrease">−</button>
+                        <button type="button" data-action="decrease">-</button>
                         <span>${item.quantity}</span>
                         <button type="button" data-action="increase">+</button>
                       </div>
@@ -81,50 +76,6 @@ export const renderCartPage = (container: HTMLElement) => {
       </div>
     `;
   };
-
-  container.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    const action = target.dataset.action;
-
-    if (!action) return;
-
-    const itemElement = target.closest('.cart-item') as HTMLElement;
-    const itemId = itemElement ? Number(itemElement.dataset.id) : null;
-
-    try {
-      if (action === 'increase' && itemId) {
-        addItemQty(itemId);
-        render();
-      }
-
-      if (action === 'decrease' && itemId) {
-        decreaseItemQty(itemId);
-        render();
-      }
-
-      if (action === 'remove' && itemId) {
-        removeItemFromCart(itemId);
-        render();
-      }
-
-      if (action === 'clear') {
-        clearCart();
-        render();
-      }
-
-      if (action === 'apply-coupon') {
-        const input = container.querySelector('.cart-promo__input') as HTMLInputElement;
-        if (input && input.value) {
-          applyCoupon(input.value);
-          render();
-        }
-      }
-    } catch (error) {
-      if (error instanceof Error) {
-        alert(error.message);
-      }
-    }
-  });
 
   render();
 };
