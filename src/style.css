@@ -2,7 +2,7 @@
   --color-dark: #1a1a1a;
   --color-leather: #8b4513;
   --color-leather-light: #d4af37;
-  --color-bg: #fcfcfc;
+  --color-bg: #fcf2e5;
   --color-text: #333333;
   --color-text-light: #888888;
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -25,6 +25,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 .wrapper {
@@ -48,7 +49,7 @@ body {
    ========================================= */
 .header {
   background: var(--color-dark);
-  color: #fff;
+  color: #fcf2e5;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -76,7 +77,7 @@ body {
   font-family: var(--font-serif);
   font-size: 1.5rem;
   letter-spacing: 0.15em;
-  color: #fff;
+  color: #fcf2e5;
 }
 
 .logoTagline {
@@ -112,14 +113,14 @@ body {
 }
 
 .phone {
-  color: #fff;
+  color: #fcf2e5;
   font-weight: 500;
   text-decoration: none;
   font-size: 0.95rem;
 }
 
 .cart {
-  color: #fff;
+  color: #fcf2e5;
   text-decoration: none;
   position: relative;
   font-size: 0.95rem;
@@ -152,7 +153,28 @@ body {
   width: 40px;
   height: 40px;
 }
+/* Плавное появление страницы */
+body {
+  animation: fadeIn 0.4s ease-in-out;
+}
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Класс для плавного исчезновения */
+body.fade-out {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+html {
+  scroll-behavior: smooth;
+}
 .burgerIcon {
   width: 24px;
   height: 18px;

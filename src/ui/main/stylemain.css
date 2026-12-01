@@ -1,0 +1,472 @@
+/* ==========================================================================
+   1. БАЗОВЫЕ СТИЛИ И СЕТКА
+   ========================================================================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-block {
+  padding: 80px 0;
+}
+
+/* Красивые заголовки секций */
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  color: #222;
+  letter-spacing: 0.05em;
+}
+
+.section-header p {
+  color: #666;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+/* Ссылка "Смотреть все" */
+.view-all {
+  color: #8b5a2b;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  transition:
+    color 0.3s,
+    transform 0.3s;
+  display: inline-block;
+  border-bottom: 1px solid transparent;
+}
+
+.view-all:hover {
+  color: #6b451f;
+  transform: translateX(5px);
+  border-bottom: 1px solid #6b451f;
+}
+
+/* ==========================================================================
+     2. HERO-СЕКЦИЯ С ВИДЕО
+     ========================================================================== */
+.hero-section {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  padding: 0;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 20px;
+  color: #fff;
+}
+
+.hero-badge {
+  display: inline-block;
+  color: #e5b88a;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 3.5rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.hero-title em {
+  color: #e5b88a;
+  font-style: italic;
+}
+
+.hero-text {
+  font-size: 1.2rem;
+  color: #ddd;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: #8b5a2b;
+  color: #fff !important;
+  padding: 15px 40px;
+  text-decoration: none !important;
+  font-weight: bold;
+  border-radius: 4px;
+  transition:
+    background 0.3s,
+    transform 0.2s;
+  border: 2px solid #8b5a2b;
+}
+
+.btn-primary:hover {
+  background: #6b451f;
+  transform: translateY(-2px);
+  border-color: #6b451f;
+}
+
+/* ==========================================================================
+     3. КАТЕГОРИИ
+     ========================================================================== */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.category-card {
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  display: block;
+}
+
+.category-image-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.category-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.category-card:hover .category-image-wrap img {
+  transform: scale(1.08);
+}
+
+.category-name {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.category-card:hover .category-name {
+  color: #8b5a2b;
+}
+
+/* ==========================================================================
+     4. ПРЕИМУЩЕСТВА (СДЕЛАНО КРАСИВО)
+     ========================================================================== */
+.advantages-block {
+  background-color: #f7f1e8; /* Чуть более темный бежевый для выделения блока */
+  padding: 80px 0;
+  /* Делаем блок на всю ширину экрана, игнорируя отступы main */
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+
+.advantages-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.advantage-item {
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid transparent;
+}
+
+/* Эффект при наведении на карточку преимущества */
+.advantage-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(139, 90, 43, 0.1); /* Тень с оттенком кожи */
+  border-bottom: 3px solid #8b5a2b;
+}
+
+/* Декоративная полоска сверху */
+.advantage-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #8b5a2b;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.advantage-item:hover::before {
+  transform: scaleX(1);
+}
+
+.advantage-item h4 {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.advantage-item p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+     5. О МАСТЕРСКОЙ
+     ========================================================================== */
+.about-inner {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-text h2 {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.about-text p {
+  margin-bottom: 15px;
+  line-height: 1.7;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+.about-image {
+  flex: 1;
+  min-width: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.about-image:hover img {
+  transform: scale(1.03);
+}
+
+.btn-outline {
+  display: inline-block;
+  border: 2px solid #8b5a2b;
+  color: #8b5a2b;
+  padding: 12px 30px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-top: 15px;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover {
+  background: #8b5a2b;
+  color: #fff;
+}
+
+/* ==========================================================================
+     6. НАША КОМАНДА
+     ========================================================================== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.team-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  border-top: 5px solid #8b5a2b;
+  transition: transform 0.3s;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+}
+
+.team-card h3 {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.6rem;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.team-role {
+  display: block;
+  color: #8b5a2b;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.team-contribution {
+  padding-left: 20px;
+  color: #666;
+  line-height: 1.7;
+}
+
+.team-contribution li {
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+     7. ТОП ПРОДАЖ (ЗАГЛУШКИ)
+     ========================================================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.product-card-stub {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card-stub:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.product-img-stub {
+  height: 250px;
+  background: linear-gradient(135deg, #f5f5f5 25%, #e9e9e9 50%, #f5f5f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.product-card-stub h3 {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.15rem;
+  color: #333;
+  margin-bottom: 8px;
+  padding: 0 15px;
+}
+
+.product-card-stub span {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #8b5a2b;
+  margin-bottom: 20px;
+  display: block;
+}
+html {
+  scroll-behavior: smooth;
+}
+.btn-buy {
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.8;
+  margin-top: auto;
+  width: calc(100% - 30px);
+  margin-left: 15px;
+  margin-right: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  transition:
+    background 0.3s,
+    opacity 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-buy:hover:not(:disabled) {
+  background: #8b5a2b;
+  opacity: 1;
+}

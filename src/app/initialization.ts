@@ -1,5 +1,6 @@
 import { createPageBaseStaticLayout } from '../ui/base';
 import { renderCatalogPage } from '../ui/catalog/CatalogPage';
+import { renderHomePage } from '../ui/main/mainpage';
 
 const appInit = (): void => {
   const pageBaseLayout = createPageBaseStaticLayout();
@@ -9,12 +10,10 @@ const appInit = (): void => {
 export const homePageInit = (): void => {
   appInit();
   const pageMain = document.querySelector('main');
-
   if (pageMain === null) {
     throw new Error('На странице не найден main');
   }
-
-  pageMain.innerHTML = '<h1>Добро пожаловать в MANTICORE</h1><p>Здесь будет каталог...</p>';
+  pageMain.innerHTML = renderHomePage();
 };
 
 export const catalogPageInit = (): void => {
