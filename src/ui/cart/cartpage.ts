@@ -28,18 +28,18 @@ export const renderCartPage = (container: HTMLElement) => {
                       </div>
 
                       <div class="cart-item__info">
-                        <a href="#" class="cart-item__name">${item.name}</a>
+                        <a href="/team-store/pages/catalog/" class="cart-item__name">${item.name}</a>
                         <div class="cart-item__variant">${item.color || ''}</div>
                         <button type="button" class="cart-item__remove" data-action="remove">Удалить</button>
                       </div>
+
+                      <div class="cart-item__price">${calcItemAmount(item)} ₽</div>
 
                       <div class="cart-item__qty">
                         <button type="button" data-action="decrease">-</button>
                         <span>${item.quantity}</span>
                         <button type="button" data-action="increase">+</button>
                       </div>
-
-                      <div class="cart-item__price">${calcItemAmount(item)} ₽</div>
                     </div>
                   `,
                     )
