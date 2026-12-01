@@ -29,6 +29,7 @@ export const renderCartPage = (container: HTMLElement) => {
 
                       <div class="cart-item__info">
                         <a href="/team-store/pages/catalog/" class="cart-item__name">${item.name}</a>
+                        <div class="cart-item__price">${item.price} ₽</div>
                         <div class="cart-item__variant">${item.color || ''}</div>
                         <button type="button" class="cart-item__remove" data-action="remove">Удалить</button>
                       </div>
