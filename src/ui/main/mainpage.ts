@@ -5,7 +5,7 @@ import type { Category, Advantage, TeamMember } from '../../types/main';
 const renderCategory = (cat: Category): string => `
   <a href="/team-store/pages/catalog/" class="category-card">
     <div class="category-image-wrap">
-      <img src="${cat.image}" alt="${cat.name}" loading="lazy" />
+      <img src="/team-store/${cat.image}" alt="${cat.name}" loading="lazy" />
     </div>
     <h3 class="category-name">${cat.name}</h3>
   </a>
