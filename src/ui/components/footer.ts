@@ -10,7 +10,6 @@ export const createFooter = (): HTMLElement => {
                 <p class="footerText">
                     Изделия ручной работы из натуральной кожи.<br />
                 </p>
-                <a href="/admin/login" class="adminLink">Панель управления</a>
             </div>
 
             <div class="footerCol">
