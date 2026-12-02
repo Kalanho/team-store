@@ -4,8 +4,6 @@ export const createHeader = (): HTMLElement => {
   const header = document.createElement('header');
   header.className = 'header';
 
-  const cartCount = getCartCount();
-  const cartBadge = cartCount > 0 ? `<span class="badge">${cartCount}</span>` : '';
   const currentPath = window.location.pathname;
   const isActive = (path: string) => (currentPath === path ? 'active' : '');
 
@@ -23,7 +21,7 @@ export const createHeader = (): HTMLElement => {
 
             <div class="actions">
                 <a href="/team-store/pages/cart/" class="cart">
-                    Корзина ${cartBadge}
+                    Корзина ${createBadgeElement().outerHTML}
                 </a>
 
                 <button class="burgerBtn" aria-label="Открыть меню">
@@ -63,4 +61,34 @@ const getCartCount = (): number => {
   }
 
   return cartItems.reduce((total, { quantity }) => total + quantity, 0);
+};
+
+const createBadgeElement = (): HTMLSpanElement => {
+  const cartCount = getCartCount();
+  const badgeElement = document.createElement('span');
+
+  badgeElement.classList.add('badge');
+  if (cartCount === 0) {
+    badgeElement.classList.add('badge--hidden');
+  } else {
+    badgeElement.textContent = String(cartCount);
+  }
+
+  return badgeElement;
+};
+
+export const updateCartCountBadge = (): void => {
+  const cartCount = getCartCount();
+  const cartBadge = document.querySelector('.badge');
+  if (cartBadge === null) {
+    throw new Error('Элемент badge в header не найден');
+  }
+
+  if (cartCount === 0) {
+    cartBadge.classList.add('badge--hidden');
+    return;
+  }
+
+  cartBadge.classList.remove('badge--hidden');
+  cartBadge.textContent = String(cartCount);
 };

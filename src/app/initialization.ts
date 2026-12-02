@@ -1,4 +1,5 @@
 import { createPageBaseStaticLayout } from '../ui/base';
+import { renderCartPage } from '../ui/cart/cartpage';
 import { renderCatalogPage } from '../ui/catalog/CatalogPage';
 import { renderHomePage } from '../ui/main/mainpage';
 
@@ -13,6 +14,7 @@ export const homePageInit = (): void => {
   if (pageMain === null) {
     throw new Error('На странице не найден main');
   }
+
   pageMain.innerHTML = renderHomePage();
 };
 
@@ -25,4 +27,15 @@ export const catalogPageInit = (): void => {
   }
 
   renderCatalogPage(pageMain);
+};
+
+export const cartPageInit = (): void => {
+  appInit();
+  const pageMain = document.querySelector('main');
+
+  if (pageMain === null) {
+    throw new Error('На странице не найден main');
+  }
+
+  renderCartPage(pageMain);
 };
