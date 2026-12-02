@@ -1,5 +1,6 @@
 import { addProductToCart } from '../../../core/cart/itemsActions';
 import type { Product } from '../../../types/product';
+import { updateCartCountBadge } from '../../components/header';
 
 export const createProductCard = (product: Product): HTMLElement => {
   const card = document.createElement('article');
@@ -21,7 +22,10 @@ export const createProductCard = (product: Product): HTMLElement => {
     </div>
   `;
 
-  card.querySelector('.add-to-cart-btn')?.addEventListener('click', () => addProductToCart(product));
+  card.querySelector('.add-to-cart-btn')?.addEventListener('click', () => {
+    addProductToCart(product);
+    updateCartCountBadge();
+  });
 
   return card;
 };

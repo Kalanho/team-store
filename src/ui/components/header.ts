@@ -4,8 +4,6 @@ export const createHeader = (): HTMLElement => {
   const header = document.createElement('header');
   header.className = 'header';
 
-  const cartCount = getCartCount();
-  const cartBadge = cartCount > 0 ? `<span class="badge">${cartCount}</span>` : '';
   const currentPath = window.location.pathname;
   const isActive = (path: string) => (currentPath === path ? 'active' : '');
 
@@ -17,14 +15,13 @@ export const createHeader = (): HTMLElement => {
             </a>
 
             <nav class="desktopNav">
-                <a href="/team-store/pages/catalog/" class="${isActive('/catalog')}">Каталог</a>
-                <a href="/about" class="${isActive('/about')}">О нас</a>
-                <a href="/contacts" class="${isActive('/contacts')}">Контакты</a>
+                <a href="/team-store/pages/catalog/" class="${isActive('/team-store/pages/catalog/')}">Каталог</a>
+                <a href="/team-store/#team" class="${isActive('/about')}">О нас</a>
             </nav>
 
             <div class="actions">
-                <a href="/cart" class="cart">
-                    Корзина ${cartBadge}
+                <a href="/team-store/pages/cart/" class="cart">
+                    Корзина ${createBadgeElement().outerHTML}
                 </a>
 
                 <button class="burgerBtn" aria-label="Открыть меню">
@@ -37,9 +34,8 @@ export const createHeader = (): HTMLElement => {
 
         <div class="mobileMenu">
             <nav class="mobileNav">
-                <a href="/team-store/pages/catalog/" class="mobileLink ${isActive('/catalog')}">Каталог</a>
-                <a href="/about" class="mobileLink ${isActive('/about')}">О нас</a>
-                <a href="/contacts" class="mobileLink ${isActive('/contacts')}">Контакты</a>
+                  <a href="/team-store/pages/catalog/" class="mobileLink ${isActive('/team-store/pages/catalog/')}">Каталог</a>
+                <a href="/team-store/#teamВ" class="mobileLink ${isActive('/about')}">О нас</a>
             </nav>
         </div>
     `;
@@ -65,4 +61,34 @@ const getCartCount = (): number => {
   }
 
   return cartItems.reduce((total, { quantity }) => total + quantity, 0);
+};
+
+const createBadgeElement = (): HTMLSpanElement => {
+  const cartCount = getCartCount();
+  const badgeElement = document.createElement('span');
+
+  badgeElement.classList.add('badge');
+  if (cartCount === 0) {
+    badgeElement.classList.add('badge--hidden');
+  } else {
+    badgeElement.textContent = String(cartCount);
+  }
+
+  return badgeElement;
+};
+
+export const updateCartCountBadge = (): void => {
+  const cartCount = getCartCount();
+  const cartBadge = document.querySelector('.badge');
+  if (cartBadge === null) {
+    throw new Error('Элемент badge в header не найден');
+  }
+
+  if (cartCount === 0) {
+    cartBadge.classList.add('badge--hidden');
+    return;
+  }
+
+  cartBadge.classList.remove('badge--hidden');
+  cartBadge.textContent = String(cartCount);
 };
