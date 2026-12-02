@@ -1,6 +1,10 @@
 import './stylemain.css';
+import productsData from '../../data/products.json';
 import { CATEGORIES, ADVANTAGES, TEAM } from '../../types/main';
 import type { Category, Advantage, TeamMember } from '../../types/main';
+import type { Product } from '../../types/product';
+import { addProductToCart } from '../../core/cart/itemsActions';
+import { updateCartCountBadge } from '../components/header';
 
 const renderCategory = (cat: Category): string => `
   <a href="/team-store/pages/catalog/" class="category-card">
@@ -28,7 +32,40 @@ const renderTeamMember = (member: TeamMember): string => `
   </div>
 `;
 
-export const renderHomePage = (): string => {
+const createTopProductsCards = (products: Product[] = productsData): DocumentFragment => {
+  const topProductCards = new DocumentFragment();
+  const topProducts = products.toSorted(() => Math.random() - Math.random()).slice(0, 4);
+
+  topProducts.forEach((product) => {
+    const cardContainer = document.createElement('div');
+    const cardProductImage = new Image();
+    const cardProductName = document.createElement('h3');
+    const cardProductPrice = document.createElement('span');
+    const addToCartButton = document.createElement('button');
+
+    cardContainer.classList.add('product-card-stub');
+
+    cardProductName.textContent = product.name;
+    cardProductPrice.textContent = `${product.price} ₽`;
+
+    cardProductImage.src = `/team-store/${product.image}`;
+    cardProductImage.alt = product.name;
+
+    addToCartButton.classList.add('btn-buy');
+    addToCartButton.textContent = 'В корзину';
+    addToCartButton.addEventListener('click', () => {
+      addProductToCart(product);
+      updateCartCountBadge();
+    });
+
+    cardContainer.append(cardProductImage, cardProductName, cardProductPrice, addToCartButton);
+    topProductCards.append(cardContainer);
+  });
+
+  return topProductCards;
+};
+
+export const renderHomePage = (): DocumentFragment => {
   setTimeout(() => {
     const video = document.querySelector('.hero-video') as HTMLVideoElement;
     if (video) {
@@ -36,21 +73,23 @@ export const renderHomePage = (): string => {
     }
   }, 100);
 
-  return `
+  const homePageLayout = new DocumentFragment();
+  const homePageTemplate = document.createElement('template');
+  homePageTemplate.innerHTML = `
     <div class="home-page">
       <section class="hero-section">
-        <video 
-          class="hero-video" 
-          autoplay 
-          loop 
-          muted 
+        <video
+          class="hero-video"
+          autoplay
+          loop
+          muted
           playsinline
         >
-         
+
           <source src="/team-store/images/video_2026-11-24_21-55-17.mp4" type="video/mp4" />
         </video>
-        
-        
+
+
         <div class="hero-overlay"></div>
 
         <div class="container hero-content">
@@ -60,7 +99,7 @@ export const renderHomePage = (): string => {
             которые <em>стареют красиво</em>
           </h1>
           <p class="hero-text">
-            Брутальные ремни, стильные кошельки и сумки ручной работы. 
+            Брутальные ремни, стильные кошельки и сумки ручной работы.
             Натуральные материалы, благородная патина времени.
           </p>
           <a href="/team-store/pages/catalog/" class="btn-primary">Смотреть каталог</a>
@@ -88,11 +127,11 @@ export const renderHomePage = (): string => {
           <div class="about-text">
             <h2>Что вы покупаете у мастерской?</h2>
             <p>
-              Мы не производим товары на конвейере. Каждый ремень, кошелёк или сумка — 
+              Мы не производим товары на конвейере. Каждый ремень, кошелёк или сумка —
               это результат часов ручной работы, внимания к швам, краям и фурнитуре.
             </p>
             <p>
-              Натуральная кожа со временем становится только лучше — она покрывается 
+              Натуральная кожа со временем становится только лучше — она покрывается
               благородной патиной, хранящей следы вашей истории.
             </p>
             <a href="#team" class="btn-outline">Узнать больше о нас</a>
@@ -118,21 +157,17 @@ export const renderHomePage = (): string => {
           <a href="/team-store/pages/catalog/" class="view-all">Смотреть все →</a>
         </div>
         <div class="products-grid">
-          ${[1, 2, 3, 4]
-            .map(
-              () => `
-            <div class="product-card-stub">
-              <div class="product-img-stub"></div>
-              <h3>Название товара</h3>
-              <span>5 000 ₽</span>
-              <button class="btn-buy" disabled>В корзину</button>
-            </div>
-          `,
-            )
-            .join('')}
         </div>
       </section>
 
     </div>
   `;
+  homePageLayout.append(homePageTemplate.content);
+
+  const topProductsContainer = homePageLayout.querySelector('.products-grid');
+  if (topProductsContainer !== null) {
+    topProductsContainer.append(createTopProductsCards());
+  }
+
+  return homePageLayout;
 };

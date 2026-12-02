@@ -15,7 +15,7 @@ export const homePageInit = (): void => {
     throw new Error('На странице не найден main');
   }
 
-  pageMain.innerHTML = renderHomePage();
+  pageMain.append(renderHomePage());
 };
 
 export const catalogPageInit = (): void => {
