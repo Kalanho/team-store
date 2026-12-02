@@ -17,8 +17,8 @@ export const createHeader = (): HTMLElement => {
             </a>
 
             <nav class="desktopNav">
-                <a href="/team-store/pages/catalog/" class="${isActive('/catalog')}">Каталог</a>
-                <a href="http://localhost:5173/team-store/#team" class="${isActive('/about')}">О нас</a>
+                <a href="/team-store/pages/catalog/" class="${isActive('/team-store/pages/catalog/')}">Каталог</a>
+                <a href="/team-store/#team" class="${isActive('/about')}">О нас</a>
             </nav>
 
             <div class="actions">
@@ -36,8 +36,8 @@ export const createHeader = (): HTMLElement => {
 
         <div class="mobileMenu">
             <nav class="mobileNav">
-                <a href="/team-store/pages/catalog/" class="mobileLink ${isActive('/catalog')}">Каталог</a>
-                <a href="http://localhost:5173/team-store/#teamВ" class="mobileLink ${isActive('/about')}">О нас</a>
+                  <a href="/team-store/pages/catalog/" class="mobileLink ${isActive('/team-store/pages/catalog/')}">Каталог</a>
+                <a href="/team-store/#teamВ" class="mobileLink ${isActive('/about')}">О нас</a>
             </nav>
         </div>
     `;

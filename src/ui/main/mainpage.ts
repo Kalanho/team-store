@@ -3,8 +3,7 @@ import { CATEGORIES, ADVANTAGES, TEAM } from '../../types/main';
 import type { Category, Advantage, TeamMember } from '../../types/main';
 
 const renderCategory = (cat: Category): string => `
-  <!-- Ссылка ведет в каталог и сразу передает категорию в URL -->
-  <a href="/team-store/pages/catalog/index.html?category=${cat.slug}" class="category-card">
+  <a href="/team-store/pages/catalog/" class="category-card">
     <div class="category-image-wrap">
       <img src="${cat.image}" alt="${cat.name}" loading="lazy" />
     </div>
@@ -39,9 +38,7 @@ export const renderHomePage = (): string => {
 
   return `
     <div class="home-page">
-  
       <section class="hero-section">
-  ы
         <video 
           class="hero-video" 
           autoplay 
@@ -50,7 +47,7 @@ export const renderHomePage = (): string => {
           playsinline
         >
          
-          <source src="images/video_2026-11-24_21-55-17.mp4" type="video/mp4" />
+          <source src="/team-store/images/video_2026-11-24_21-55-17.mp4" type="video/mp4" />
         </video>
         
         
@@ -66,7 +63,7 @@ export const renderHomePage = (): string => {
             Брутальные ремни, стильные кошельки и сумки ручной работы. 
             Натуральные материалы, благородная патина времени.
           </p>
-          <a href="http://localhost:5173/team-store/pages/catalog/" class="btn-primary">Смотреть каталог</a>
+          <a href="/team-store/pages/catalog/" class="btn-primary">Смотреть каталог</a>
         </div>
       </section>
 
@@ -101,7 +98,7 @@ export const renderHomePage = (): string => {
             <a href="#team" class="btn-outline">Узнать больше о нас</a>
           </div>
           <div class="about-image">
-            <img src="images/der.jpg" alt="Ручная работа с кожей" loading="lazy" />
+            <img src="/team-store/images/der.jpg" alt="Ручная работа с кожей" loading="lazy" />
           </div>
         </div>
       </section>
@@ -118,7 +115,7 @@ export const renderHomePage = (): string => {
       <section class="container section-block">
         <div class="section-header">
           <h2>ТОП продаж</h2>
-          <a href="http://localhost:5173/team-store/pages/catalog/" class="view-all">Смотреть все →</a>
+          <a href="/team-store/pages/catalog/" class="view-all">Смотреть все →</a>
         </div>
         <div class="products-grid">
           ${[1, 2, 3, 4]
